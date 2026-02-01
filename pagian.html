@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seus Débitos Pendentes</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:system-ui, sans-serif; }
+    body {
+      background:#f9fbfd;
+      min-height:100vh;
+      padding:20px 16px;
+      color:#1f2937;
+    }
+
+    .container {
+      max-width:420px;
+      margin:0 auto;
+      background:white;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 8px 30px rgba(0,0,0,0.07);
+    }
+
+    .header {
+      background:#000e5a;
+      color:rgb(255, 255, 255);
+      padding:32px 24px 24px;
+      text-align:center;
+    }
+
+    .header h1 {
+      font-size:1.6rem;
+      margin-bottom:8px;
+    }
+
+    .header p {
+      font-size:0.95rem;
+      opacity:0.92;
+    }
+
+    .cpf-box {
+      background:#eff6ff;
+      padding:16px;
+      margin:0 24px;
+      border-radius:12px;
+      text-align:center;
+      margin-top:-20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.06);
+      position:relative;
+      z-index:1;
+    }
+
+    .cpf-box .label {
+      font-size:0.85rem;
+      color:#1e40af;
+      margin-bottom:4px;
+    }
+
+    .cpf-box .value {
+      font-size:1.35rem;
+      font-weight:700;
+      letter-spacing:1px;
+      color:#1e3a8a;
+    }
+
+    .content {
+      padding:28px 24px 32px;
+    }
+
+    .info-row {
+      display:flex;
+      justify-content:space-between;
+      padding:12px 0;
+      border-bottom:1px solid #e5e7eb;
+    }
+
+    .info-row:last-child { border-bottom:none; }
+
+    .info-label {
+      color:#4b5563;
+      font-size:0.95rem;
+    }
+
+    .info-value {
+      font-weight:600;
+      color:#111827;
+    }
+
+    .total-section {
+      background:#fefce8;
+      padding:24px;
+      border-radius:12px;
+      text-align:center;
+      margin:28px 0;
+    }
+
+    .total-section .label {
+      font-size:1.05rem;
+      color:#854d0e;
+      margin-bottom:8px;
+    }
+
+    .total-section .value {
+      font-size:2rem;
+      font-weight:700;
+      color:#ca8a04;
+    }
+
+    .action-btn {
+      display:block;
+      width:100%;
+      padding:16px;
+      background:#15803d;
+      color:white;
+      text-align:center;
+      border-radius:12px;
+      font-size:1.1rem;
+      font-weight:600;
+      text-decoration:none;
+      margin:20px 0;
+    }
+
+    .action-btn:hover { background:#166534; }
+
+    .note {
+      font-size:0.85rem;
+      color:#6b7280;
+      text-align:center;
+      line-height:1.5;
+    }
+
+
+
+
+    .pendencia-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.pendencia-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ff0000;
+  margin-bottom: 10px;
+}
+
+.pendencia-list {
+  padding-left: 18px;
+  margin: 0 0 12px 0;
+}
+
+.pendencia-list li {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.pendencia-alert {
+  background: #fff4f4;
+  border-left: 4px solid #e53935;
+  padding: 10px;
+  font-size: 13px;
+  color: #a31616;
+  border-radius: 8px;
+}
+
+
+.reiceta{
+    width: 50%;
+
+display: block;
+  margin: 0 auto; /* centraliza horizontal */
+ 
+}
+
+.imagem_roda{
+    width: 20%;
+    display: block;
+    margin: 0 auto; /* centraliza horizontal */
+}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="receita.webp" alt="" class="reiceta">
+    <div class="header">
+      <h1>Pendências Encontradas</h1>
+      <p>Consulte os valores e regularize sua situação</p>
+    </div>
+
+    <div class="cpf-box">
+      <div class="label">CPF consultado</div>
+      <div class="value" id="cpfDisplay">—</div>
+    </div>
+    <div class="pendencia-box">
+  <div class="pendencia-title">Motivo da pendência</div>
+
+  <ul class="pendencia-list">
+    <li>Débito em aberto identificado em exercício anterior</li>
+    <li>Inconsistência cadastral vinculada ao CPF consultado</li>
+    <li>Atualização obrigatória não realizada dentro do prazo legal</li>
+  </ul>
+
+  <div class="pendencia-alert">
+    ⚠️ A regularização é necessária para evitar restrições futuras.
+  </div>
+</div>
+
+
+    <div class="content">
+      <div class="info-row">
+        <div class="info-label">Referência / Fatura</div>
+        <div class="info-value">FAT-2026/012345-67</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Valor original</div>
+        <div class="info-value">R$ 389,50</div>
+      </div>
+      <div class="info-row">
+        <div class="info-label">Multa + Juros (até hoje)</div>
+        <div class="info-value">R$ 97,38</div>
+      </div>
+
+      <div class="total-section">
+        <div class="label">Total para regularizar hoje</div>
+        <div class="value">R$ 36,88</div>
+      </div>
+
+      <a href="#" class="action-btn">Quero pagar agora</a>
+
+      <div class="note">
+        Valores a ser pago com prazo de  3 dias últes <br>
+        Após o vencimento pode haver acréscimo de encargos.
+      </div>
+    </div>
+    <img src="logo.png" alt="" class="imagem_roda">
+  </div>
+
+  <script>
+    // Puxa o CPF da URL e formata automaticamente
+    const urlParams = new URLSearchParams(window.location.search);
+    const cpf = urlParams.get('cpf');
+
+    if (cpf && cpf.length === 11) {
+      // Formata CPF: 123.456.789-00
+      const formatado = cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+      document.getElementById('cpfDisplay').textContent = formatado;
+    } else {
+      document.getElementById('cpfDisplay').textContent = 'CPF não informado';
+      document.querySelector('.cpf-box').style.background = '#fee2e2';
+      document.querySelector('.cpf-box .label').style.color = '#991b1b';
+    }
+  </script>
+
+</body>
+</html>

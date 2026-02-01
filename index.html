@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Consulta de Débitos por CPF</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f7fa 0%, #e3efff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      color: #0d47a1;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      margin-bottom: 32px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+      border: 2px solid #d0d0d0;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #1976d2;
+      box-shadow: 0 0 0 4px rgba(25,118,210,0.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    button:hover {
+      background: #1565c0;
+      transform: translateY(-1px);
+    }
+
+    .loader {
+      display: none;
+      border: 6px solid #f3f3f3;
+      border-top: 6px solid #1976d2;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      animation: spin 1s linear infinite;
+      margin: 28px auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 28px 20px; }
+      h1 { font-size: 1.5rem; }
+    }
+
+    .cpf-callout {
+  background: linear-gradient(135deg, #fff5f5, #ffecec);
+  border-left: 5px solid #e53935;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+
+.cpf-callout h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #b71c1c;
+  margin-bottom: 8px;
+}
+
+.cpf-callout p {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.receita{
+   width: 60%;
+   display: block;
+    margin: 0 auto; /* centraliza horizontal */
+}
+
+.logo{
+width: 20%;
+ display: block;
+    margin: 0 auto; /* centraliza horizontal */
+}
+
+.accordion {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.accordion-content {
+  padding: 0 16px;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.accordion.active .accordion-content {
+  max-height: 500px; /* valor alto só pra garantir */
+  padding-bottom: 12px;
+}
+
+.accordion:not(.active) .accordion-content {
+  max-height: 0;
+  padding-bottom: 0;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="receita.webp" alt="" class="receita">
+    <!-- <h1>Consulta Rápida</h1>
+    <p class="subtitle">Digite seu CPF para verificar débitos pendentes e condições de regularização.</p> -->
+
+    <div class="cpf-callout">
+  <h2>Consulte seu CPF agora</h2>
+  <p>
+    Identificamos registros que podem afetar sua situação.
+    Faça a consulta para entender <strong>o que está pendente</strong>
+    e como regularizar hoje.
+  </p>
+</div>
+
+<div class="accordion active">
+  <button class="accordion-header">
+    <span>Detalhes da pendência identificada</span>
+    <span class="arrow">⌄</span>
+  </button>
+
+  <div class="accordion-content">
+    <p>
+      Após análise automatizada dos registros vinculados ao CPF consultado,
+      identificamos <strong>movimentações financeiras recorrentes de valores elevados</strong>
+      fora do padrão cadastral informado.
+    </p>
+
+    <p>
+      Esse comportamento acionou protocolos preventivos de segurança,
+      resultando em <strong>bloqueio temporário do CPF</strong> para evitar riscos,
+      inconsistências fiscais e possíveis restrições futuras.
+    </p>
+
+    <p>
+      Para restabelecer a regularidade, é necessária a
+      <strong>validação dos dados</strong> e a
+      <strong>regularização imediata</strong> das pendências apontadas.
+    </p>
+  </div>
+</div>
+
+
+    <form id="formConsulta">
+      <label for="cpf">CPF</label>
+      <input 
+        type="text" 
+        id="cpf" 
+        placeholder="000.000.000-00" 
+        maxlength="14" 
+        inputmode="numeric"
+        required
+        autocomplete="off"
+      />
+
+      <button type="submit">Consultar Débitos</button>
+      <div class="loader" id="loader"></div>
+    </form>
+    <img src="logo.png" alt="" class="logo">
+  </div>
+
+<script>
+  const cpfInput = document.getElementById('cpf');
+  const form = document.getElementById('formConsulta');
+  const loader = document.getElementById('loader');
+
+  // Máscara CPF
+  cpfInput.addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g, '');
+    if (v.length > 11) v = v.slice(0, 11);
+
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+
+    e.target.value = v;
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const cpfLimpo = cpfInput.value.replace(/\D/g, '');
+
+    if (cpfLimpo.length !== 11) {
+      alert('Digite um CPF válido');
+      return;
+    }
+
+    loader.style.display = 'block';
+    form.querySelector('button').disabled = true;
+
+    // SALVA CPF COM SEGURANÇA
+    sessionStorage.setItem('cpfConsultado', cpfLimpo);
+
+    setTimeout(() => {
+  window.location.href = `pagian.html?cpf=${cpfLimpo}`;
+}, 1500);
+
+  });
+</script>
+<script>
+document.querySelector('.accordion-header').addEventListener('click', function () {
+  const accordion = this.parentElement;
+  const content = accordion.querySelector('.accordion-content');
+
+  accordion.classList.toggle('active');
+
+  if (accordion.classList.contains('active')) {
+    content.style.maxHeight = content.scrollHeight + 'px';
+  } else {
+    content.style.maxHeight = null;
+  }
+});
+</script>
+
+<!-- <script>
+  const cpf = sessionStorage.getItem('cpfConsultado');
+
+  if (!cpf) {
+    alert('Sessão expirada. Volte e consulte novamente.');
+    window.location.href = 'index.html';
+  } else {
+    document.getElementById('cpfResultado').innerText = cpf;
+  }
+</script> -->
+
+
+
+</body>
+</html>
